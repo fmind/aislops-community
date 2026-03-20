@@ -1,0 +1,49 @@
+<!-- TopNavBar -->
+<nav class="fixed top-0 left-0 w-full z-50 bg-[#fdf7ff] dark:bg-[#0e0722] flex justify-between items-center px-10 py-6 max-w-none">
+<div class="text-xl font-black tracking-tighter text-[#251e39] dark:text-[#fdf7ff]">
+            AISlops Community
+        </div>
+<div class="hidden md:flex gap-10 items-center font-['Inter'] font-medium tracking-tight text-sm">
+<a class="pb-1 transition-all duration-300 border-b-2 border-transparent text-slate-500 dark:text-slate-400 hover:text-[#251e39] dark:hover:text-[#fdf7ff]" routerLink="/" routerLinkActive="!text-[#251e39] !dark:text-[#fdf7ff] !border-[#251e39] !dark:border-[#fdf7ff]" [routerLinkActiveOptions]="{exact: true}">Our Slops</a>
+<a class="pb-1 transition-all duration-300 border-b-2 border-transparent text-slate-500 dark:text-slate-400 hover:text-[#251e39] dark:hover:text-[#fdf7ff]" routerLink="/case-studies" routerLinkActive="!text-[#251e39] !dark:text-[#fdf7ff] !border-[#251e39] !dark:border-[#fdf7ff]">Case Studies</a>
+<a class="pb-1 transition-all duration-300 border-b-2 border-transparent text-slate-500 dark:text-slate-400 hover:text-[#251e39] dark:hover:text-[#fdf7ff]" routerLink="/board" routerLinkActive="!text-[#251e39] !dark:text-[#fdf7ff] !border-[#251e39] !dark:border-[#fdf7ff]">Board of Non-Reviewers</a>
+</div>
+<div class="flex items-center gap-6">
+<button (click)="triggerAlert('login')" class="text-slate-500 dark:text-slate-400 text-sm font-medium hover:text-primary transition-all active:scale-95">Login</button>
+<button (click)="triggerAlert('deploy')" class="bg-primary text-on-primary px-6 py-2.5 text-sm font-bold uppercase tracking-widest hover:backdrop-blur-xl transition-all active:scale-95">Deploy to Prod</button>
+</div>
+</nav>
+<main class="pt-24">
+<router-outlet></router-outlet>
+</main>
+<!-- Footer -->
+<footer class="bg-[#251e39] dark:bg-[#070410] border-t border-[#fdf7ff]/10 py-20 px-12 w-full flex flex-col md:flex-row justify-between items-start gap-8">
+<div class="flex flex-col gap-4">
+<div class="text-lg font-bold text-[#fdf7ff]">AISlops Community</div>
+<p class="font-label uppercase tracking-widest text-[10px] text-[#fdf7ff] max-w-xs opacity-60">
+                © 2024 AISlops Corp. All hallucinations reserved. Unauthorized logic strictly prohibited.
+            </p>
+</div>
+<div class="flex flex-wrap gap-x-12 gap-y-4">
+<a class="font-label uppercase tracking-widest text-[10px] text-[#fdf7ff] opacity-60 hover:opacity-100 transition-opacity" routerLink="/privacy">Privacy Protocol</a>
+<a class="font-label uppercase tracking-widest text-[10px] text-[#fdf7ff] opacity-60 hover:opacity-100 transition-opacity" routerLink="/alignment">Stakeholder Alignment</a>
+<a class="font-label uppercase tracking-widest text-[10px] text-[#fdf7ff] opacity-60 hover:opacity-100 transition-opacity" routerLink="/terms">Terms of Inaccuracy</a>
+</div>
+</footer>
+
+@if (showAlert()) {
+<div class="fixed inset-0 z-[100] flex items-center justify-center px-4">
+<div class="absolute inset-0 bg-black/40 backdrop-blur-sm" (click)="closeAlert()" (keydown.enter)="closeAlert()" tabindex="0"></div>
+<div class="relative bg-surface dark:bg-[#1a1423] border border-outline-variant/30 rounded-2xl p-8 max-w-md w-full shadow-2xl">
+<h3 class="text-xl font-black text-primary dark:text-[#fdf7ff] mb-4">{{ alertTitle() }}</h3>
+<p class="text-on-surface-variant dark:text-slate-300 mb-8 leading-relaxed">
+    {{ alertMessage() }}
+</p>
+<div class="flex justify-end">
+<button (click)="closeAlert()" class="bg-primary text-on-primary px-6 py-2.5 text-sm font-bold uppercase tracking-widest hover:scale-105 transition-transform">
+    Acknowledge
+</button>
+</div>
+</div>
+</div>
+}
